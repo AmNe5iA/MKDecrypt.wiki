@@ -2,7 +2,7 @@
 
 This will follow the steps required to successfully decrypt a hidden VeraCrypt volume using MKDecrypt.py.  The steps will include processing a RAM image using a tool that can quickly recover the encryption keys and then decrypting the volume using those encryption keys and MKDecrypt.py.
 
-You will need to be in possession of a RAM image of the machine and the encrypted container, which in this case is called EncryptedContainer.hc .  You can use a program such as [Bulk Extractor](https://github.com/simsong/bulk_extractor/wiki/BEViewer) to quickly find any AES keys within the RAM image.
+You will need to be in possession of a RAM image of the machine and the encrypted container, which in this case is called EncryptedContainer.hc (it could also be a block device like /dev/sdb or /dev/sdb2 rather than just a simple file).  You can use a program such as [Bulk Extractor](https://github.com/simsong/bulk_extractor/wiki/BEViewer) to quickly find any AES keys within the RAM image.
 
 ![](https://mehdiw.dm2302.livefilestore.com/y3puHJcd8rKOXwEfeewbYrkXql4g47tEI-Y2sAiuABfQh9rx21I8kZNhgwBnsfdoj1IGaGuWJpZUzAJbz7zGFT-nYnPaBPOiHiCIHiBilhW2PFxZHsRGUKVXruDbfmmUHiQRJd6oKkku21rtrhbhRUpyYhfFvt7IcJh_Rj92DQFj44/Screen1.png?psid=1)
 
