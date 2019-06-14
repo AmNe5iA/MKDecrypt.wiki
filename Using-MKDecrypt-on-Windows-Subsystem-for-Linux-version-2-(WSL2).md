@@ -23,16 +23,41 @@ deb http://deb.debian.org/debian stretch-updates main contrib non-free
 deb-src http://deb.debian.org/debian stretch-updates main contrib non-free
 deb http://security.debian.org/debian-security/ stretch/updates main contrib non-free
 deb-src http://security.debian.org/debian-security/ stretch/updates main contrib non-free
+deb http://deb.debian.org/debian stretch-backports main contrib non-free
+deb-src http://deb.debian.org/debian stretch-backports main contrib non-free
 ```
 Use Control-X to exit and follow the on screen prompts to save the changes.
 
 ```
 sudo apt update
-sudo apt install dkms git build-essential unzip libncurses5-dev
+sudo apt install dkms git build-essential #unzip libncurses5-dev pkg-config
 sudo apt build-dep linux
+#sudo apt install -t stretch-backports linux-headers-4.19.0-0.bpo.5-amd64 linux-compiler-gcc-6-x86
 wget https://thirdpartysource.microsoft.com/download/Windows%20Subsystem%20for%20Linux%20v2/May%202019/WSLv2-Linux-Kernel-master.zip
 sudo unzip WSLv2-Linux-Kernel-master.zip -d /usr/src
 cd /usr/src/WSLv2-Linux-Kernel-master
 sudo make menuconfig
+sudo mkdir -p /lib/modules/4.19.43-microsoft-standard/build/
+sudo cp -r arch/ /lib/modules/4.19.43-microsoft-standard/build/
+sudo cp -r include/ /lib/modules/4.19.43-microsoft-standard/build/
+sudo cp -r /usr/lib/linux-kbuild-4.19/scripts/ /lib/modules/4.19.43-microsoft-standard/build/
+sudo cp /lib/modules/4.9.0-9-amd64/build/Makefile /lib/modules/4.19.43-microsoft-standard/build/
+sudo cp /lib/modules/4.9.0-9-amd64/build/Module.symvers /lib/modules/4.19.43-microsoft-standard/build/
+cd ~/kuznyechik-kernel/ 
+nano Makefile
+```
+Change the lines: 
+````
+dkms build -m kuznyechik-kernel -v $(version)
+dkms install -m kuznyechik-kernel -v $(version)
+```
+to:
+```
+dkms build -m kuznyechik-kernel -v $(version) --kernelsourcedir /usr/src/WSLv2-Linux-Kernel-master
+dkms install -m kuznyechik-kernel -v $(version) --kernelsourcedir /usr/src/WSLv2-Linux-Kernel-master
+```
+Use Control-X to exit and follow the on screen prompts to save the changes.
+```
+sudo make install
 ```
 
