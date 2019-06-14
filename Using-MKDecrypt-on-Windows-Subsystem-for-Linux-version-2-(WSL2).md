@@ -1,5 +1,7 @@
 ## Using MKDecrypt on Windows Subsystem for Linux version 2 (WSL2)
 ...Beta...
+MKDecrypt still doesn't work under MS Windows even with WSL2 but below is a guide to installing the kuznyechik kernel module anyway.
+...Beta...
 
 You will need to be running Windows 10 Insider build 18917 or later.
 
