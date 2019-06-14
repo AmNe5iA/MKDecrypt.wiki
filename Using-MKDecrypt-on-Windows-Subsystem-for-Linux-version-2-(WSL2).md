@@ -49,7 +49,7 @@ cd ~/kuznyechik-kernel/
 nano Makefile
 ```
 Change the lines: 
-````
+```
 dkms build -m kuznyechik-kernel -v $(version)
 dkms install -m kuznyechik-kernel -v $(version)
 ```
