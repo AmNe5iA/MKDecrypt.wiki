@@ -23,8 +23,8 @@ deb http://deb.debian.org/debian stretch-updates main contrib non-free
 deb-src http://deb.debian.org/debian stretch-updates main contrib non-free
 deb http://security.debian.org/debian-security/ stretch/updates main contrib non-free
 deb-src http://security.debian.org/debian-security/ stretch/updates main contrib non-free
-deb http://deb.debian.org/debian stretch-backports main contrib non-free
-deb-src http://deb.debian.org/debian stretch-backports main contrib non-free
+#deb http://deb.debian.org/debian stretch-backports main contrib non-free
+#deb-src http://deb.debian.org/debian stretch-backports main contrib non-free
 ```
 Use Control-X to exit and follow the on screen prompts to save the changes.
 
@@ -38,7 +38,8 @@ sudo apt build-dep linux
 wget https://thirdpartysource.microsoft.com/download/Windows%20Subsystem%20for%20Linux%20v2/May%202019/WSLv2-Linux-Kernel-master.zip
 sudo unzip WSLv2-Linux-Kernel-master.zip -d /usr/src
 cd /usr/src/WSLv2-Linux-Kernel-master
-sudo make menuconfig
+#sudo make menuconfig
+sudo cp 
 sudo mkdir -p /lib/modules/4.19.43-microsoft-standard/build/
 sudo cp -r arch/ /lib/modules/4.19.43-microsoft-standard/build/
 sudo cp -r include/ /lib/modules/4.19.43-microsoft-standard/build/
