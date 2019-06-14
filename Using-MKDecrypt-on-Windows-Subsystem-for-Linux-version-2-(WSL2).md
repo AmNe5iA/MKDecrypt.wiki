@@ -11,7 +11,7 @@ You will need to then enable WSL2.  Instructions [here](https://docs.microsoft.c
 
 Now run the Debian Gnu/Linux app from the start menu.
 
-Use the following commands:
+Use the following command:
 
 `sudo nano /etc/apt/sources.list`
 
@@ -27,6 +27,8 @@ deb http://deb.debian.org/debian stretch-backports main contrib non-free
 deb-src http://deb.debian.org/debian stretch-backports main contrib non-free
 ```
 Use Control-X to exit and follow the on screen prompts to save the changes.
+
+Then use these commands:
 
 ```
 sudo apt update
@@ -57,6 +59,8 @@ dkms build -m kuznyechik-kernel -v $(version) --kernelsourcedir /usr/src/WSLv2-L
 dkms install -m kuznyechik-kernel -v $(version) --kernelsourcedir /usr/src/WSLv2-Linux-Kernel-master
 ```
 Use Control-X to exit and follow the on screen prompts to save the changes.
+
+Then use the command:
 ```
 sudo make install
 ```
