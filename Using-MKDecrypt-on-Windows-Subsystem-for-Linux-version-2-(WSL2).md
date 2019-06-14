@@ -32,21 +32,28 @@ Then use these commands:
 
 ```
 sudo apt update
-sudo apt install dkms git build-essential #unzip libncurses5-dev pkg-config
-sudo apt build-dep linux
-#sudo apt install -t stretch-backports linux-headers-4.19.0-0.bpo.5-amd64 linux-compiler-gcc-6-x86
+sudo apt full-upgrade
+sudo apt install dkms git build-essential unzip libncurses5-dev
+sudo apt -t stretch-backports install linux-headers-4.19.0-0.bpo.5-amd64 linux-compiler-gcc-6-x86
+sudo apt -t stretch-backports build-dep linux
 wget https://thirdpartysource.microsoft.com/download/Windows%20Subsystem%20for%20Linux%20v2/May%202019/WSLv2-Linux-Kernel-master.zip
 sudo unzip WSLv2-Linux-Kernel-master.zip -d /usr/src
 cd /usr/src/WSLv2-Linux-Kernel-master
-#sudo make menuconfig
-sudo cp 
+sudo make menuconfig
+```
+Just save then exit.
+
+Then follow these commands:
+```
 sudo mkdir -p /lib/modules/4.19.43-microsoft-standard/build/
 sudo cp -r arch/ /lib/modules/4.19.43-microsoft-standard/build/
 sudo cp -r include/ /lib/modules/4.19.43-microsoft-standard/build/
 sudo cp -r /usr/lib/linux-kbuild-4.19/scripts/ /lib/modules/4.19.43-microsoft-standard/build/
 sudo cp /lib/modules/4.9.0-9-amd64/build/Makefile /lib/modules/4.19.43-microsoft-standard/build/
 sudo cp /lib/modules/4.9.0-9-amd64/build/Module.symvers /lib/modules/4.19.43-microsoft-standard/build/
-cd ~/kuznyechik-kernel/ 
+cd
+git clone https://github.com/kuzcrypt/kuznyechik-kernel.git
+cd kuznyechik-kernel
 nano Makefile
 ```
 Change the lines: 
@@ -64,5 +71,7 @@ Use Control-X to exit and follow the on screen prompts to save the changes.
 Then use the command:
 ```
 sudo make install
+cd ..
+rm -rf kuznyechik-kernel WSLv2-Linux-Kernel-master.zip
 ```
 
